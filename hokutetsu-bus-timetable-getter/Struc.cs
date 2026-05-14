@@ -1,0 +1,48 @@
+﻿namespace hokutetsu_bus_timetable_getter
+{
+    public class C_BusData
+    {
+        public string Update { get; set; } = "2026/03/15";
+
+        public class C_Route
+        {
+            public required string Number { get; set; }
+
+            public C_Bus[] Buses_Dir1 { get; set; } = [];
+            public C_Bus[] Buses_Dir2 { get; set; } = [];
+
+            public class C_Bus
+            {
+                public required string StartStop { get; set; }
+                public required string Destination { get; set; }
+
+                public required bool IsRapid { get; set; }
+
+                /// <summary>
+                /// 学期休み中運休
+                /// </summary>
+                public required bool IsNotServiceDuringVacation { get; set; }
+
+
+                public required C_Stop[] Stops { get; set; } = [];
+                public class C_Stop
+                {
+                    public required string Name { get; set; }
+
+                    /// <summary>
+                    /// 独自バス停番号
+                    /// </summary>
+                    public required string Num { get; set; }
+
+                    /// <summary>
+                    /// 同名バス停識別ID
+                    /// </summary>
+                    public required string IdID { get; set; }
+
+                    public required string Time { get; set; }
+
+                }
+            }
+        }
+    }
+}

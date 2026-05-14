@@ -1,55 +1,83 @@
 ﻿//参考: https://qiita.com/iceblue/items/4026944190f566c58c0c
+using hokutetsu_bus_timetable_getter;
 using Spire.Pdf;
 using Spire.Pdf.Utilities;
 using System.Text;
 
-// PdfDocumentクラスのインスタンスを作成
+
+//////////pdf2csv
+/*
 var pdf = new PdfDocument();
 
-// PDFドキュメントを読み込む
-pdf.LoadFromFile(@"C:\Users\proje\Downloads\Kanazawa-Univ-and-Higashikanazawa_20260315.pdf");
+var files = new string[] { @"C:\Users\proje\Downloads\Kanazawa-Univ-and-Higashikanazawa_20260315.pdf",
+    @"C:\Users\proje\Downloads\Nishikanazawa_20260315.pdf", @"C:\Users\proje\Downloads\Shiritsubyoin_20260315_ver2.pdf" };
 
-// PdfTableExtractorクラスのインスタンスを作成
-var tableExtractor = new PdfTableExtractor(pdf);
-
-// PDFドキュメント内のページをループしてテーブルを抽出
-for (var i = 0; i < pdf.Pages.Count; i++)
+foreach (var file in files)
 {
-    // 現在のページからテーブルを抽出
-    var tables = tableExtractor.ExtractTable(i);
-
-    // テーブルリストがnullでない場合、テーブルをループ処理
-    if (tables != null)
+    var dir = "output\\" + file.Split("\\").Last().Replace(".pdf", "");
+    pdf.LoadFromFile(file);
+    var tableExtractor = new PdfTableExtractor(pdf);
+    for (var i = 0; i < pdf.Pages.Count; i++)
     {
-        for (var j = 0; j < tables.Length; j++)
+        var tables = tableExtractor.ExtractTable(i);
+        if (tables != null)
         {
-            // 現在のテーブルを取得
-            var table = tables[j];
-            var tableData = "";
-
-            // テーブル内の行と列をループ処理
-            for (var k = 0; k < table.GetRowCount(); k++)
+            for (var j = 0; j < tables.Length; j++)
             {
-                for (var l = 0; l < table.GetColumnCount(); l++)
+                var table = tables[j];
+                var csv = "";
+                for (var k = 0; k < table.GetRowCount(); k++)
                 {
-                    // 現在のセルからテキストを取得
-                    var cellText = table.GetText(k, l);
-                    var cleanText = cellText.Replace("\r\n", "").Replace("\n", "");
+                    for (var l = 0; l < table.GetColumnCount(); l++)
+                    {
+                        var cellText = table.GetText(k, l);
+                        var cleanText = cellText.Replace("\r\n", "").Replace("\n", "");
 
-                    if (l < table.GetColumnCount() - 1)
-                    {
-                        tableData += cleanText + " ";
+                        if (l < table.GetColumnCount() - 1)
+                            csv += cleanText + ",";
+                        else
+                            csv += cleanText;
                     }
-                    else
-                    {
-                        tableData += cleanText;
-                    }
+                    csv += "\n";
                 }
-                tableData += "\n";
+                Directory.CreateDirectory(dir);
+                File.WriteAllText(dir + $"\\P{i + 1}-T{j + 1}.csv", csv, Encoding.UTF8);
             }
-
-            // テーブルデータをテキストファイルに書き込む
-            File.WriteAllText($"Page-{i + 1}-Table-{j + 1}.txt", tableData, Encoding.UTF8);
         }
     }
+    pdf.Close();
+}
+*/
+
+var ttst2id_raw = File.ReadAllLines("tt-busstop2id_ku.csv").Skip(1).Select(line => line.Split(",")).ToArray();
+var ttst2id = ttst2id_raw.ToDictionary(item => item[0], item => new string[] { item[1], item[2] });
+
+var data = File.ReadAllLines(@"raw\Kanazawa-Univ-and-Higashikanazawa_20260315\for-kanazawa-univ_weekday.csv").Select(line => line.Split(",")).ToArray();
+
+var header = data[0];
+foreach (var line in data.Skip(1))
+{
+    var comment = line[0];
+    var startStop = "";
+    var endStop = "";
+
+
+    var stops = new List<C_BusData.C_Route.C_Bus.C_Stop>();
+    foreach (var item in line.Skip(1))
+    {
+        if (item == "" || item == "----")
+            continue;
+        else
+        {
+            if (startStop == "")
+                startStop = item;
+            endStop = item;
+
+            var time = item.Insert(item.Length - 2, ":");
+        }
+
+    }
+
+
+
 }
