@@ -49,12 +49,31 @@ foreach (var file in files)
 }
 */
 
-var ttst2id_raw = File.ReadAllLines("tt-busstop2id_ku.csv").Skip(1).Select(line => line.Split(",")).ToArray();
+var ttst2id_raw = File.ReadAllLines("tt-busstop2num.csv").Skip(1).Select(line => line.Split(",")).ToArray();
 var ttst2id = ttst2id_raw.ToDictionary(item => item[0], item => new string[] { item[1], item[2] });
 
-var data = File.ReadAllLines(@"raw\Kanazawa-Univ-and-Higashikanazawa_20260315\for-kanazawa-univ_weekday.csv").Select(line => line.Split(",")).ToArray();
+var id2st_raw = File.ReadAllLines("num2busstop.csv").Skip(1).Select(line => line.Split(",")).ToArray();
+var id2st = new Dictionary<string, Dictionary<string, string[]>>();
+foreach (var item in id2st_raw)
+{
+    if (id2st.TryGetValue(item[0], out Dictionary<string, string[]>? value))
+        value[item[1]] = [item[2], item[3]];
+    else
+        id2st[item[0]] = new Dictionary<string, string[]>()
+        {
+            { item[1], [item[2], item[3]] }
+        };
+}
+var r2st = id2st.Select(x => x.Value);
+
+
+var data = File.ReadAllLines(@"raw\Kanazawa-Univ-and-Higashikanazawa_20260315\dir1-dia1.csv").Select(line => line.Split(",")).ToArray();
 
 var header = data[0];
+
+var stopsInfo = header.Skip(1).Select(d => new string[] { });
+
+
 foreach (var line in data.Skip(1))
 {
     var comment = line[0];
@@ -63,6 +82,7 @@ foreach (var line in data.Skip(1))
 
 
     var stops = new List<C_BusData.C_Route.C_Bus.C_Stop>();
+    var r = 1;
     foreach (var item in line.Skip(1))
     {
         if (item == "" || item == "----")
@@ -74,10 +94,22 @@ foreach (var line in data.Skip(1))
             endStop = item;
 
             var time = item.Insert(item.Length - 2, ":");
+
+            //var stop = new C_BusData.C_Route.C_Bus.C_Stop()
+            //{
+            //    Name = item,
+            //    Num = stopsInfo[item][1],
+            //    IdID = stopsInfo[item][2],
+            //    Time = time,
+
+            //};
+            //stops.Add(stop);
         }
 
     }
 
-
+    Console.WriteLine();
 
 }
+
+Console.WriteLine();
