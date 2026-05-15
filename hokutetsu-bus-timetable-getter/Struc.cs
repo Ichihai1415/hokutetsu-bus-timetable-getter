@@ -4,6 +4,18 @@
     {
         public string Update { get; set; } = "2026/03/15";
 
+
+
+        public C_Route[] Routes { get; set; } = [];
+
+        public bool ContainsNumber(string number)
+        {
+            foreach (var route in Routes)
+                if (route.Number == number)
+                    return true;
+            return false;
+        }
+
         public class C_Route
         {
             public required string Number { get; set; }
@@ -13,7 +25,7 @@
 
             public class C_Bus
             {
-                public required string StartStop { get; set; }
+                public required string Start { get; set; }
                 public required string Destination { get; set; }
 
                 public required bool IsRapid { get; set; }
