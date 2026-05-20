@@ -66,8 +66,8 @@ foreach (var file in files_pdf)
 var ttst2id_raw = File.ReadAllLines("tt-busstop2num.csv").Skip(1).Select(line => line.Split(",")).ToArray();
 var ttst2id = ttst2id_raw.ToDictionary(item => item[0], item => new string[] { item[1], item[2] });
 
-var id2st_raw_st = File.ReadAllText("num2busstop.csv");
-var id2st_raw = id2st_raw_st.Split("\n", StringSplitOptions.RemoveEmptyEntries).Skip(1).Select(line => line.Split(",")).ToArray();
+var id2st_raw_st = File.ReadAllText("num2busstop.csv");//各バス停で名前を使わずIDにするとき
+var id2st_raw = id2st_raw_st.Replace("\r","").Split("\n", StringSplitOptions.RemoveEmptyEntries).Skip(1).Select(line => line.Split(",")).ToArray();
 var id2st = new Dictionary<string, Dictionary<string, string[]>>();
 foreach (var item in id2st_raw)
 {
@@ -88,7 +88,7 @@ var busData = new C_BusData()
     //Num2BusStop = id2st_raw_st
 };
 
-var files_dirs = Directory.GetDirectories("raw");
+var files_dirs = Directory.GetDirectories("output");
 foreach (var file_dir in files_dirs)
     for (var dir = 1; dir < 3; dir++)
         for (var dia = 1; dia < 3; dia++)
@@ -141,7 +141,7 @@ foreach (var file_dir in files_dirs)
                         var stop = new C_BusData.C_Route.C_Bus.C_Stop()
                         {
                             Name = stopsInfo[r][2],
-                            NameAppend = stopsInfo[r][3],
+                            NameAppend = stopsInfo[r][3].Replace("\r\n", ""),
                             Num = stopsInfo[r][0],
                             IdID = stopsInfo[r][1],
                             Time = time,
