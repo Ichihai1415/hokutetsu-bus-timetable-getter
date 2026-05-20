@@ -1,4 +1,6 @@
-﻿namespace hokutetsu_bus_timetable_getter
+﻿using System.Text.Json.Serialization;
+
+namespace hokutetsu_bus_timetable_getter
 {
     public class C_BusData
     {
@@ -7,6 +9,8 @@
 
 
         public C_Route[] Routes { get; set; } = [];
+
+        //public required string Num2BusStop { get; set; }
 
         public bool ContainsNumber(string number)
         {
@@ -27,9 +31,18 @@
 
             public class C_Bus
             {
-                public required string Start { get; set; }
-                public required string Destination { get; set; }
 
+                public required string Start { get; set; }
+                public required string StartAppend { get; set; }
+                public required string StartNum { get; set; }
+
+                public required string StartIdID { get; set; }
+
+                public required string Destination { get; set; }
+                public required string DestinationAppend { get; set; }
+                public required string DestinationNum { get; set; }
+
+                public required string DestinationIdID { get; set; }
                 public required bool IsRapid { get; set; }
 
                 /// <summary>
@@ -41,7 +54,10 @@
                 public required C_Stop[] Stops { get; set; } = [];
                 public class C_Stop
                 {
+                    //[JsonIgnore]
+                    //public string Name { get; set; } = "";
                     public required string Name { get; set; }
+                    public required string NameAppend { get; set; }
 
                     /// <summary>
                     /// 独自バス停番号

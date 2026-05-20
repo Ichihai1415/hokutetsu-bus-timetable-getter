@@ -3,6 +3,8 @@ using hokutetsu_bus_timetable_getter;
 using Spire.Pdf;
 using Spire.Pdf.Utilities;
 using System.Text;
+using System.Text.Json;
+using System.Text.RegularExpressions;
 using static hokutetsu_bus_timetable_getter.Funcs;
 
 
@@ -64,7 +66,8 @@ foreach (var file in files_pdf)
 var ttst2id_raw = File.ReadAllLines("tt-busstop2num.csv").Skip(1).Select(line => line.Split(",")).ToArray();
 var ttst2id = ttst2id_raw.ToDictionary(item => item[0], item => new string[] { item[1], item[2] });
 
-var id2st_raw = File.ReadAllLines("num2busstop.csv").Skip(1).Select(line => line.Split(",")).ToArray();
+var id2st_raw_st = File.ReadAllText("num2busstop.csv");
+var id2st_raw = id2st_raw_st.Split("\n", StringSplitOptions.RemoveEmptyEntries).Skip(1).Select(line => line.Split(",")).ToArray();
 var id2st = new Dictionary<string, Dictionary<string, string[]>>();
 foreach (var item in id2st_raw)
 {
@@ -81,7 +84,8 @@ var r2st = id2st.Select(x => x.Value);
 
 var busData = new C_BusData()
 {
-    Update = files_pdf[0].Replace(".pdf", "").Split('_')[1]
+    Update = files_pdf[0].Replace(".pdf", "").Split('_')[1],
+    //Num2BusStop = id2st_raw_st
 };
 
 var files_dirs = Directory.GetDirectories("raw");
@@ -137,6 +141,7 @@ foreach (var file_dir in files_dirs)
                         var stop = new C_BusData.C_Route.C_Bus.C_Stop()
                         {
                             Name = stopsInfo[r][2],
+                            NameAppend = stopsInfo[r][3],
                             Num = stopsInfo[r][0],
                             IdID = stopsInfo[r][1],
                             Time = time,
@@ -173,7 +178,13 @@ foreach (var file_dir in files_dirs)
                 var bus = new C_BusData.C_Route.C_Bus()
                 {
                     Start = stops.First().Name,
+                    StartAppend = stops.First().NameAppend,
+                    StartNum = stops.First().Num,
+                    StartIdID = stops.First().IdID,
                     Destination = stops.Last().Name,
+                    DestinationAppend = stops.Last().NameAppend,
+                    DestinationNum = stops.Last().Num,
+                    DestinationIdID = stops.Last().IdID,
                     IsRapid = line[0] == "快速",
                     IsNotServiceDuringVacation = line[0].Contains("学期休み期間、運休"),
                     Stops = stops
@@ -220,5 +231,5 @@ foreach (var file_dir in files_dirs)
 
         }
 
-
+File.WriteAllText("output\\bus_data.json", Regex.Unescape(JsonSerializer.Serialize(busData)));
 Console.WriteLine();
