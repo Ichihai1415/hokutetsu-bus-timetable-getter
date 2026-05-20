@@ -2,7 +2,7 @@
 {
     public class C_BusData
     {
-        public string Update { get; set; } = "2026/03/15";
+        public required string Update { get; set; }
 
 
 
@@ -20,8 +20,10 @@
         {
             public required string Number { get; set; }
 
-            public C_Bus[] Buses_Dir1 { get; set; } = [];
-            public C_Bus[] Buses_Dir2 { get; set; } = [];
+            public C_Bus[] Buses_Dir1_Dia1 { get; set; } = [];
+            public C_Bus[] Buses_Dir2_Dia1 { get; set; } = [];
+            public C_Bus[] Buses_Dir1_Dia2 { get; set; } = [];
+            public C_Bus[] Buses_Dir2_Dia2 { get; set; } = [];
 
             public class C_Bus
             {
