@@ -164,6 +164,8 @@ foreach (var file_dir in files_dirs)
                         number = "96";
                 else if (TryGetStopTime2(stops, "合同庁舎", out _))//香林坊止まり
                     number = "96";
+                else if (file_dir.Contains("Shiritsubyoin"))
+                    number = "0_Shiritsubyoin";
                 else if (TryGetStopTime2(stops, "旭町", out _))
                     number = "94";
                 else if (TryGetStopTime2(stops, "鈴見台二丁目", out _))
@@ -172,8 +174,7 @@ foreach (var file_dir in files_dirs)
                     number = "97";
                 else if (file_dir.Contains("Kanazawa-Univ-and-Higashikanazawa"))
                     number = "0_Kanazawa-Univ";
-                else if (file_dir.Contains("Shiritsubyoin"))
-                    number = "0_Shiritsubyoin";
+
 
                 var bus = new C_BusData.C_Route.C_Bus()
                 {
