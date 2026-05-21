@@ -51,6 +51,7 @@ foreach (var file in files_pdf)
                 Directory.CreateDirectory(dir);
                 if (file.Contains("Shiritsubyoin"))
                     dir_t = 2;
+                Console.WriteLine($"{i}, {j} -> {dir_t}, {dia_t}");
                 File.WriteAllText(dir + $"\\dir{dir_t}-dia{dia_t}.csv", csv, Encoding.UTF8);
                 dia_t = dir_t == 2 ? 2 : 1;
                 dir_t = dir_t == 2 ? 1 : 2;
