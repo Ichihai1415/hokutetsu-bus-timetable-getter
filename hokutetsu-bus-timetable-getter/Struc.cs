@@ -37,12 +37,16 @@ namespace hokutetsu_bus_timetable_getter
                 public required string StartNum { get; set; }
 
                 public required string StartIdID { get; set; }
+                public required string StartTime { get; set; }
+
 
                 public required string Destination { get; set; }
                 public required string DestinationAppend { get; set; }
                 public required string DestinationNum { get; set; }
 
                 public required string DestinationIdID { get; set; }
+                public required string DestinationTime { get; set; }
+
                 public required bool IsRapid { get; set; }
 
                 /// <summary>

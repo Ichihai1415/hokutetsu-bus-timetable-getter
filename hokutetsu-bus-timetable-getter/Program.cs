@@ -67,7 +67,7 @@ var ttst2id_raw = File.ReadAllLines("tt-busstop2num.csv").Skip(1).Select(line =>
 var ttst2id = ttst2id_raw.ToDictionary(item => item[0], item => new string[] { item[1], item[2] });
 
 var id2st_raw_st = File.ReadAllText("num2busstop.csv");//各バス停で名前を使わずIDにするとき
-var id2st_raw = id2st_raw_st.Replace("\r","").Split("\n", StringSplitOptions.RemoveEmptyEntries).Skip(1).Select(line => line.Split(",")).ToArray();
+var id2st_raw = id2st_raw_st.Replace("\r", "").Split("\n", StringSplitOptions.RemoveEmptyEntries).Skip(1).Select(line => line.Split(",")).ToArray();
 var id2st = new Dictionary<string, Dictionary<string, string[]>>();
 foreach (var item in id2st_raw)
 {
@@ -181,10 +181,12 @@ foreach (var file_dir in files_dirs)
                     StartAppend = stops.First().NameAppend,
                     StartNum = stops.First().Num,
                     StartIdID = stops.First().IdID,
+                    StartTime = stops.First().Time,
                     Destination = stops.Last().Name,
                     DestinationAppend = stops.Last().NameAppend,
                     DestinationNum = stops.Last().Num,
                     DestinationIdID = stops.Last().IdID,
+                    DestinationTime = stops.Last().Time,
                     IsRapid = line[0] == "快速",
                     IsNotServiceDuringVacation = line[0].Contains("学期休み期間、運休"),
                     Stops = stops
